@@ -8,6 +8,12 @@ runs:
         repository: nim-lang/nimony
         path: nimony
 
+    - name: "Cloning nativenif"
+      uses: actions/checkoutv4
+      with:
+        repository: nim-lang/nativenif
+        path: nativenif
+
     - name: "Setup Nim"
       uses: jiro4989/setup-nim-action@v1
       with:
