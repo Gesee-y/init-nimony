@@ -1,0 +1,37 @@
+name: "Build Nimony"
+runs:
+  using: "composite"
+  steps:
+    - name: "Cloning Nimony"
+      uses: actions/checkoutv4
+      with:
+        repository: nim-lang/nimony
+        path: nimony
+
+    - name: "Setup Nim"
+      uses: jiro4989/setup-nim-action@v1
+      with:
+        nim-version: 2.4.2
+
+    - name: "Compile Nimony"
+      working-directory: nimony
+      run: nim c -r -w:off src/hastur/hastur build all
+
+    - name: "Set PATH for Unix"
+      shell: bash
+      if: runner.os != 'Windows'
+      run: |
+        parent="$PWD"  
+        echo "$parent/nimony/bin" >> "$GITHUB_PATH"
+      
+
+    - name: "Set PATH for Windows"
+      shell: pwsh
+      if: runner.os == 'Windows'
+      run: |
+        $parent = "$Pwd"
+        echo "$parent\nimony\bin" >> $Env:GITHUB_PATH
+
+    - name: "Test newly installed nimony"
+      shell: bash
+      run: nimony --version
