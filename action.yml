@@ -3,13 +3,13 @@ runs:
   using: "composite"
   steps:
     - name: "Cloning Nimony"
-      uses: actions/checkoutv4
+      uses: actions/checkout@v4
       with:
         repository: nim-lang/nimony
         path: nimony
 
     - name: "Cloning nativenif"
-      uses: actions/checkoutv4
+      uses: actions/checkout@v4
       with:
         repository: nim-lang/nativenif
         path: nativenif
