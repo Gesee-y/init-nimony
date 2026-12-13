@@ -20,6 +20,7 @@ runs:
         nim-version: 2.4.2
 
     - name: "Compile Nimony"
+      shell: bash
       working-directory: nimony
       run: nim c -r -w:off src/hastur/hastur build all
 
