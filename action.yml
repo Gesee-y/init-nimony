@@ -3,6 +3,7 @@ runs:
   using: "composite"
   steps:
     - name: "Cloning Nimony"
+      id: clone-nimony
       uses: actions/checkout@v4
       with:
         repository: nim-lang/nimony
@@ -19,7 +20,20 @@ runs:
       with:
         nim-version: 2.4.2
 
+    - name: "Cache Nimony binaries"
+      id: cache-nimony
+      uses: actions/cache@v4
+      with:
+        path: |
+          nimony/bin
+          ~/.cache/nim
+          ~/nimcache
+        key: nimony-${{ runner.os }}-${{ runner.arch }}-${{ steps.clone-nimony.outputs.commit }}
+        restore-keys: |
+          nimony-${{ runner.os }}-${{ runner.arch }}-
+
     - name: "Compile Nimony"
+      if: steps.cache-nimony.outputs.cache-hit != 'true'
       shell: bash
       working-directory: nimony
       run: nim c -r -w:off src/hastur/hastur build all
